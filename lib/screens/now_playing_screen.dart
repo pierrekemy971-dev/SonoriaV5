@@ -68,8 +68,8 @@ class _NowPlayingScreenState extends State<NowPlayingScreen> {
                 final max = total.inMilliseconds.toDouble().clamp(1, double.infinity);
                 return Column(children: [
                   Slider(
-                    value: pos.inMilliseconds.toDouble().clamp(0, max),
-                    max: max,
+                   value: pos.inMilliseconds.toDouble().clamp(0.0, max.toDouble()).toDouble(),
+                   max: max.toDouble(),
                     onChanged: (v) => p.seek(Duration(milliseconds: v.round())),
                   ),
                   Padding(
